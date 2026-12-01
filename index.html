@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quranic 125" />
+  <title>Learn Quranic Words — ১২৫টি শব্দে কুরআনের ৫০% (অফলাইন)</title>
+  <link rel="icon" type="image/svg+xml" href="icons/logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    window.__pwaInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__pwaInstallPrompt = e;
+    });
+  </script>
+</head>
+<body>
+  <div class="top-taawudh-bar ar" role="banner">
+    أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <img src="icons/logo.svg" alt="Quranic 125 লোগো" style="width:100%; height:100%; border-radius:10px; display:block;" />
+        </div>
+        <div>
+          <h1>Learn Quranic Words</h1>
+          <p class="brand-sub">১২৫টি শব্দে কুরআনের ৫০% অর্থ • অফলাইন শিক্ষা</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="pill-btn header-install-btn" id="headerInstallBtn" type="button" title="অ্যাপ ইনস্টল করুন (PWA)" aria-label="অ্যাপ ইনস্টল করুন">📲 <span class="install-btn-text">ইনস্টল</span></button>
+        <button class="pill-btn" id="focusToggleBtn" type="button" title="মনোযোগ মোড চালু/বন্ধ করুন" aria-label="মনোযোগ মোড">🎯</button>
+        <button class="pill-btn" id="speedBtn" type="button" title="অডিওর গতি">
+          <span id="speedLabel">১.০x</span>
+        </button>
+        <button class="pill-btn" id="themeBtn" type="button" title="দিন/রাত থিম">🌙</button>
+        <button class="pill-btn" id="settingsBtn" type="button" title="অ্যাপ সেটিংস">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist" aria-label="পাঠসমূহ">
+    <div class="nav-tabs-inner">
+      <button class="tab-btn active" data-tab="words" role="tab" aria-selected="true">
+        📖 ১২৫টি শব্দ
+      </button>
+      <button class="tab-btn" data-tab="categories" role="tab" aria-selected="false">
+        🗂️ ক্যাটাগরি ও মূল
+      </button>
+      <button class="tab-btn" data-tab="flashcard" role="tab" aria-selected="false">
+        🃏 ফ্ল্যাশকার্ড
+      </button>
+      <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+        🎯 কুইজ ও পরীক্ষা
+      </button>
+      <button class="tab-btn" data-tab="stats" role="tab" aria-selected="false">
+        📊 ৫০% মাইলফলক
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- TAB 1: ১২৫টি শব্দ -->
+    <section class="tab-panel active" id="panel-words">
+      <div class="lesson-banner">
+        <div class="dua-box" style="text-align:center;">
+          <div class="ar dua-text-hide" style="font-size: 1.1rem; color: var(--text-muted);">
+            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+          </div>
+          <div class="ar dua-ar dua-text-hide">
+            رَبِّ زِدْنِي عِلْمًا
+          </div>
+          <p class="dua-bn dua-text-hide">
+            ড. আব্দুল আজিজ আব্দুর রহিম সংকলিত ১২৫টি সর্বাধিক ব্যবহৃত শব্দ শিখলে কুরআনের প্রায় <strong>৫০% (৪০,০০০+ বার)</strong> অর্থ বোঝা সম্ভব।
+          </p>
+          <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+            <button class="btn btn-gold dua-text-hide" id="playDuaBtn" type="button">🔊 দোয়া শুনুন</button>
+            <button class="btn btn-primary" id="autoPlayBtn" type="button">▶ ধারাবাহিক শুনুন</button>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-label" style="font-size: 0.85rem; font-weight: 600;">
+            শেখা: <span id="progressText">০ / ১২৫</span> • কুরআন বোঝা: <strong id="coveragePctText" style="color:var(--primary);">০.০%</strong> / ৫০%
+          </div>
+          <span class="streak-pill" id="streakPill" style="font-size:0.76rem;">🔥 <span id="streakDaysText">১</span> দিন • আজ <span id="todayCountText">০</span>টি</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+          <button class="btn" id="resetProgressBtn" type="button" style="font-size: 0.75rem; padding: 3px 9px;">রিসেট</button>
+        </div>
+      </div>
+
+      <div class="search-filter-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="wordSearchInput" class="search-input" placeholder="আরবি, বাংলা বা ইংরেজি শব্দ খুঁজুন..." autocomplete="off" />
+        </div>
+        <select id="wordsSortSelect" class="btn" style="padding:7px 11px; font-size:0.84rem;" aria-label="শব্দ সাজানোর ক্রম">
+          <option value="book">ক্রম: বই অনুযায়ী (১-১২৫)</option>
+          <option value="freq-desc">সর্বাধিক ব্যবহৃত আগে 🔥</option>
+          <option value="freq-asc">কম ব্যবহৃত আগে</option>
+          <option value="unlearned">শেখা বাকি আগে</option>
+        </select>
+        <button class="btn btn-primary pos-filter active" data-filter="all" type="button">সব (১২৫)</button>
+        <button class="btn pos-filter" data-filter="noun" type="button">ইসম / Noun</button>
+        <button class="btn pos-filter" data-filter="verb" type="button">ফে'ল / Verb</button>
+        <button class="btn pos-filter" data-filter="particle" type="button">হরফ / Particle</button>
+        <button class="btn pos-filter" data-filter="unlearned" type="button">শেখা বাকি</button>
+        <button class="btn pos-filter" data-filter="weak" type="button">⚠️ দুর্বল</button>
+      </div>
+
+      <div class="lesson1-layout">
+        <div>
+          <div class="words-grid" id="wordsGrid" aria-label="১২৫টি কুরআনিক শব্দ"></div>
+        </div>
+        <div class="sheet-backdrop" id="sheetBackdrop"></div>
+        <aside class="inspector-card" id="inspectorCard" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: ক্যাটাগরি ও মূল ধাতু -->
+    <section class="tab-panel" id="panel-categories">
+      <div class="practice-subtabs" style="margin-bottom:14px;">
+        <button class="btn btn-primary cat-subtab-btn active" data-cview="c-themes" type="button">📚 সহজ ক্যাটাগরি (৭টি)</button>
+        <button class="btn cat-subtab-btn" data-cview="c-roots" type="button">🌱 মূল ধাতু (Root Explorer)</button>
+      </div>
+
+      <div id="c-themes" class="cat-subview">
+        <div class="lesson-banner">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.15rem; color:var(--primary);">বিষয়ভিত্তিক সহজ ক্যাটাগরি</h2>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+              যেকোনো শব্দে ট্যাপ করলে উচ্চারণ শুনবেন এবং বিস্তারিত দেখতে মূল পাতায় যেতে পারবেন।
+            </p>
+          </div>
+        </div>
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </div>
+
+      <div id="c-roots" class="cat-subview" style="display:none;">
+        <div class="lesson-banner">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.15rem; color:var(--primary);">আরবি মূল ধাতু (৩ অক্ষরের Root)</h2>
+            <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+              একটি মূল ধাতু (যেমন: ر ح م বা ع ل م) থেকে কুরআনে কীভাবে একাধিক শব্দ গঠিত হয় তা দেখুন।
+            </p>
+          </div>
+        </div>
+        <div class="cat-grid" id="rootsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ফ্ল্যাশকার্ড -->
+    <section class="tab-panel" id="panel-flashcard">
+      <div class="lesson-banner">
+        <div style="text-align:center; width:100%;">
+          <h2 style="margin:0 0 4px; font-size:1.15rem; color:var(--primary);">🃏 ইন্টারেক্টিভ ফ্ল্যাশকার্ড অনুশীলন</h2>
+          <p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-muted);">
+            কার্ডে ট্যাপ করে উল্টে অর্থ, মূল ধাতু ও কুরআনের উদাহরণ দেখুন।
+          </p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <select id="fcFilterSelect" class="btn" style="padding:6px 12px;">
+              <option value="all">সব শব্দ (১২৫টি)</option>
+              <option value="unlearned">শুধু শেখা বাকি</option>
+              <option value="weak">শুধু দুর্বল শব্দ</option>
+              <option value="noun">ইসম (Noun)</option>
+              <option value="verb">ফে'ল (Verb)</option>
+              <option value="particle">হরফ (Particle)</option>
+              <option value="cat:allah">🕌 আল্লাহ ও গুণাবলি</option>
+              <option value="cat:pronouns">👤 সর্বনাম (Pronouns)</option>
+              <option value="cat:particles">🔗 অব্যয় ও সংযোগ</option>
+              <option value="cat:demonstratives">👉 ইঙ্গিত ও প্রশ্নবাচক</option>
+              <option value="cat:verbs">⚡ ক্রিয়া (Verbs)</option>
+              <option value="cat:deen">🤲 ঈমান, ইবাদত ও মানুষ</option>
+              <option value="cat:creation">🌍 সৃষ্টি, প্রকৃতি ও পরকাল</option>
+            </select>
+            <button class="btn" id="fcShuffleBtn" type="button">🔀 এলোমেলো</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcardEl">
+          <div class="flashcard-face flashcard-front" id="fcFront"></div>
+          <div class="flashcard-face flashcard-back" id="fcBack"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn" id="fcPrevBtn" type="button">⬅ আগেরটি</button>
+        <button class="btn btn-danger" id="fcMarkWeakBtn" type="button">⚠️ কঠিন (আবার দেখব)</button>
+        <button class="btn btn-primary" id="fcMarkLearnedBtn" type="button">✓ মনে আছে</button>
+        <button class="btn" id="fcNextBtn" type="button">পরেরটি ➡</button>
+      </div>
+      <p id="fcCounterText" style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:8px;"></p>
+    </section>
+
+    <!-- TAB 4: কুইজ ও পরীক্ষা -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="quiz-box">
+        <div class="quiz-stats">
+          <div class="stat-pill">স্কোর: <span id="quizScoreText">০</span></div>
+          <div class="stat-pill">মোট প্রশ্ন: <span id="quizTotalText">০</span></div>
+          <div class="stat-pill">ধারাবাহিক: <span id="quizStreakText">০</span> 🔥</div>
+          <div class="stat-pill">সেরা স্পিড: <span id="timedBestText">০</span> ⚡</div>
+        </div>
+
+        <div class="quiz-modes" id="quizModeBar">
+          <button class="btn btn-primary quiz-mode-btn active" data-mode="ar-bn" type="button">📖 আরবি → অর্থ</button>
+          <button class="btn quiz-mode-btn" data-mode="audio" type="button">🔊 শুনে অর্থ</button>
+          <button class="btn quiz-mode-btn" data-mode="bn-ar" type="button">🇧🇩 অর্থ → আরবি</button>
+          <button class="btn quiz-mode-btn" data-mode="pos" type="button">🏷️ পদ (Noun/Verb/Particle)</button>
+          <button class="btn quiz-mode-btn" data-mode="timed" type="button">⚡ ৬০ সেকেন্ড চ্যালেঞ্জ</button>
+          <button class="btn quiz-mode-btn" data-mode="weak" type="button">⚠️ দুর্বল রিভিশন</button>
+        </div>
+
+        <div id="timedBar" style="display:none; margin:8px 0 12px; font-weight:700; color:var(--primary);">
+          ⏱️ সময় বাকি: <span id="timedLeftText">৬০</span> সেকেন্ড • সঠিক: <span id="timedScoreText">০</span>
+        </div>
+
+        <div class="quiz-prompt" id="quizPromptArea"></div>
+        <div class="quiz-options" id="quizOptionsArea"></div>
+        <div class="quiz-feedback" id="quizFeedbackArea" style="min-height:28px; margin-top:12px; font-weight:600;"></div>
+
+        <div style="margin-top:14px; display:flex; justify-content:center; gap:10px;">
+          <button class="btn btn-primary" id="quizNextBtn" type="button">পরবর্তী প্রশ্ন ➡</button>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding:16px; margin-top:16px;">
+        <h3 style="margin:0 0 8px; color:var(--primary);">🏅 অর্জিত ব্যাজসমূহ</h3>
+        <div id="badgesGrid" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+
+      <div class="glass-card" style="padding:16px; margin-top:16px;">
+        <h3 style="margin:0 0 4px; color:var(--primary);">📊 ১২৫ শব্দের Mastery Heatmap</h3>
+        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--text-muted);">সবুজ = শেখা/দক্ষ, লাল = দুর্বল, হালকা = বাকি। যেকোনো ঘরে ট্যাপ করে উচ্চারণ শুনুন।</p>
+        <div id="heatmapGrid" class="heatmap-125-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ৫০% মাইলফলক -->
+    <section class="tab-panel" id="panel-stats">
+      <div class="milestone-grid" id="milestoneGrid"></div>
+      <div class="glass-card" style="padding:16px; margin-bottom:16px;">
+        <h3 style="margin:0 0 8px; color:var(--primary);">📈 পদ (Part of Speech) অনুযায়ী পরিসংখ্যান</h3>
+        <div id="posBreakdownArea"></div>
+      </div>
+      <div class="glass-card" style="padding:16px;">
+        <h3 style="margin:0 0 8px; color:var(--primary);">🔥 শীর্ষ ১০টি সর্বাধিক ব্যবহৃত শব্দ</h3>
+        <p style="margin:0 0 10px; font-size:0.86rem; color:var(--text-muted);">
+          শুধু এই ১০টি শব্দই কুরআনে প্রায় ১৫,০০০+ বার এসেছে!
+        </p>
+        <div id="topWordsList" class="cat-word-pills"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <div>সংকলন: <strong>ড. আব্দুল আজিজ আব্দুর রহিম</strong> (Understand Al-Qur'an Academy) • ১২৫টি শব্দ = কুরআনের ~৫০%</div>
+    <div style="margin-top:4px; opacity:0.85;">Learn Quranic Words PWA • অফলাইন সংস্করণ</div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="মোবাইল নেভিগেশন">
+    <button class="m-nav-btn active" data-tab="words" type="button"><span class="m-ico">📖</span><span>১২৫ শব্দ</span></button>
+    <button class="m-nav-btn" data-tab="categories" type="button"><span class="m-ico">🗂️</span><span>ক্যাটাগরি</span></button>
+    <button class="m-nav-btn" data-tab="flashcard" type="button"><span class="m-ico">🃏</span><span>ফ্ল্যাশকার্ড</span></button>
+    <button class="m-nav-btn" data-tab="quiz" type="button"><span class="m-ico">🎯</span><span>কুইজ</span></button>
+    <button class="m-nav-btn" data-tab="stats" type="button"><span class="m-ico">📊</span><span>৫০%</span></button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsBackdrop"></div>
+  <section class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-header">
+      <h2 id="settingsTitle" style="margin:0; font-size:1.1rem; color:var(--primary);">⚙️ অ্যাপ সেটিংস</h2>
+      <button class="sheet-close-btn" id="settingsCloseBtn" type="button" aria-label="বন্ধ করুন" style="display:inline-grid;">✕</button>
+    </div>
+
+    <div class="settings-body">
+      <label class="setting-row">
+        <div>
+          <strong>🌙 ডার্ক মোড</strong>
+          <span>রাতের পড়ার জন্য আরামদায়ক গাঢ় থিম</span>
+        </div>
+        <input type="checkbox" class="ios-switch" id="setDarkToggle" />
+      </label>
+
+      <label class="setting-row">
+        <div>
+          <strong>🎯 মনোযোগ মোড (Focus Mode)</strong>
+          <span>অতিরিক্ত ব্যানার ও নোট লুকিয়ে পড়াশোনায় মনোযোগ দিন</span>
+        </div>
+        <input type="checkbox" class="ios-switch" id="setFocusToggle" />
+      </label>
+
+      <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>🔠 আরবি ফন্ট সাইজ</strong>
+          <span id="fontScaleVal">১০০%</span>
+        </div>
+        <input type="range" id="fontScaleRange" min="0.8" max="1.4" step="0.05" value="1" />
+      </div>
+
+      <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <strong>🕌 আরবি ফন্ট নির্বাচন</strong>
+        <div class="font-picker-grid" id="fontPickerGrid">
+          <button type="button" class="font-pick-card active" data-font="Amiri">
+            <span class="font-pick-title">Amiri</span>
+            <span class="font-pick-tag">ক্লাসিক নাসখ</span>
+            <span class="font-pick-sample" style="font-family:'Amiri', serif;">اَللّٰهُ رَبُّ</span>
+          </button>
+          <button type="button" class="font-pick-card" data-font="Scheherazade New">
+            <span class="font-pick-title">Scheherazade New</span>
+            <span class="font-pick-tag">স্পষ্ট হরকত</span>
+            <span class="font-pick-sample" style="font-family:'Scheherazade New', serif;">اَللّٰهُ رَبُّ</span>
+          </button>
+          <button type="button" class="font-pick-card" data-font="Noto Naskh Arabic">
+            <span class="font-pick-title">Noto Naskh Arabic</span>
+            <span class="font-pick-tag">মডার্ন নাসখ</span>
+            <span class="font-pick-sample" style="font-family:'Noto Naskh Arabic', serif;">اَللّٰهُ رَبُّ</span>
+          </button>
+          <button type="button" class="font-pick-card" data-font="Lateef">
+            <span class="font-pick-title">Lateef</span>
+            <span class="font-pick-tag">কায়দা স্টাইল</span>
+            <span class="font-pick-sample font-pick-sample--lateef" style="font-family:'Lateef', serif;">اَللّٰهُ رَبُّ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <strong>💾 অগ্রগতি ব্যাকআপ ও রিস্টোর</strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="exportDataBtn" type="button" style="flex:1; justify-content:center;">⬇️ ব্যাকআপ সেভ</button>
+          <label class="btn btn-gold" style="flex:1; justify-content:center; cursor:pointer;">
+            ⬆️ রিস্টোর করুন
+            <input type="file" id="importDataInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-row" id="installAppRow" style="display:none; flex-direction:column; align-items:stretch; gap:8px;">
+        <strong>📲 অ্যাপ ইনস্টল করুন (PWA)</strong>
+        <button class="btn btn-gold" id="installAppBtn" type="button" style="justify-content:center;">📲 ইনস্টল করুন</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto PWA Install Suggestion Banner -->
+  <div class="install-banner" id="installBanner" role="region" aria-label="অ্যাপ ইনস্টল">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <img src="icons/logo.svg" alt="" style="width:34px; height:34px; border-radius:9px; flex-shrink:0;" />
+      <div style="min-width:0;">
+        <strong style="font-size:0.86rem; display:block;">📲 Learn Quranic Words ইনস্টল করুন</strong>
+        <span style="font-size:0.74rem; color:var(--text-muted); display:block;">ইন্টারনেট ছাড়াই ১২৫টি শব্দ শিখতে হোম স্ক্রিনে যোগ করুন</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button class="btn btn-primary" id="bannerInstallBtn" type="button" style="padding:5px 12px; font-size:0.8rem;">ইনস্টল</button>
+      <button class="sheet-close-btn" id="bannerDismissBtn" type="button" aria-label="বন্ধ করুন" style="display:inline-grid; width:28px; height:28px; font-size:0.8rem;">✕</button>
+    </div>
+  </div>
+
+  <!-- PWA Visual Install Guide Modal -->
+  <section class="modal-overlay" id="pwaGuideModal" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="icons/logo.svg" alt="" style="width:32px; height:32px; border-radius:8px;" />
+          <h2 id="pwaGuideTitle" style="margin:0; font-size:1.05rem;">📲 অ্যাপ ইনস্টল করুন</h2>
+        </div>
+        <button class="sheet-close-btn" id="pwaGuideCloseBtn" type="button" aria-label="বন্ধ করুন" style="display:inline-grid;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">অফলাইনে দ্রুত ব্যবহার করতে হোম স্ক্রিনে যোগ করুন:</p>
+        <div class="pwa-guide-steps" id="pwaGuideSteps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PWA Update Toast -->
+  <div class="update-toast" id="updateToast" role="status" aria-live="polite">
+    <span>✨ নতুন আপডেট প্রস্তুত!</span>
+    <button class="btn btn-primary" id="reloadAppBtn" type="button" style="padding:4px 12px; font-size:0.8rem;">রিফ্রেশ</button>
+  </div>
+
+  <script src="words_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

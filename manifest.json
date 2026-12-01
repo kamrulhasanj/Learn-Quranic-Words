@@ -1,0 +1,28 @@
+{
+  "name": "Learn Quranic Words — ১২৫টি শব্দে কুরআনের ৫০%",
+  "short_name": "Quranic 125",
+  "description": "কুরআনে সবচেয়ে বেশি ব্যবহৃত ১২৫টি শব্দ (৫০% কুরআন বোঝার সহজ উপায়) — অফলাইন PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2eb",
+  "theme_color": "#0f5132",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
